@@ -203,6 +203,7 @@ Power Control
                            │
                            ▼
                   Dashboard Presentation
+```
 
 Current Technology Stack
 
@@ -217,8 +218,9 @@ Docker Containerization
 GitHub Actions Deployment
 REST-Based Frontend/Backend Communication
 
+---
 
-🧩 Core Modules
+## 🧩 Core Modules
 Current Power Control modules include:
 
 Login Interface
@@ -242,7 +244,10 @@ Cloud Deployment
 
 Each module performs a separate responsibility while contributing to one reporting workflow.
 
-📑 Automated Reporting System
+---
+
+## 📑 Automated Reporting System
+
 The central feature of Power Control is its automated reporting engine.
 The backend launches a Playwright browser session, authenticates using credentials supplied through the protected frontend, navigates to the required reports, extracts the available information, and converts the results into structured data.
 Current report categories include:
@@ -254,6 +259,9 @@ Daily Inventory Variance
 Weekly Inventory Variance
 
 The automation layer is designed so that additional reports can be added as independent functions without rebuilding the entire application.
+
+```text
+
 Each report follows the same general workflow:
 Open Report
     │
@@ -275,9 +283,14 @@ Convert Values Into Structured Fields
     ▼
 Return JSON to the Dashboard
 
+```
 
-🔐 Authentication and Session Protection
-Power Control includes its own protected authentication layer in front of the reporting automation.
+---
+
+## 🔐 Authentication and Session Protection
+
+Power Control includes its own 
+authentication layer in front of the reporting automation.
 The system requires the user to provide valid reporting credentials before protected report routes can be accessed.
 Current authentication features include:
 
@@ -293,11 +306,17 @@ Separation Between Frontend State and Backend Credentials
 The application does not grant access to users who do not already possess valid credentials for the underlying reporting platform.
 Credentials are retained only within the authenticated backend session required to perform report automation.
 
-💾 Persistent Report Caching
+---
+
+## 💾 Persistent Report Caching
+
 One of the most important recent additions to Power Control is persistent report caching.
 Initially, authentication survived a browser refresh, but the loaded report data existed only inside the frontend's JavaScript memory. Refreshing or reopening the page cleared the preview window even though the user remained signed in.
 The caching system now saves the completed structured report payload on the backend.
 The restored workflow is:
+
+```text
+
 User Refreshes Reports
         │
         ▼
@@ -327,6 +346,8 @@ Backend Returns the Cached Payload
         ▼
 Dashboard Is Rebuilt Without Rerunning Automation
 
+```
+
 This provides:
 
 Faster Page Restoration
@@ -337,7 +358,10 @@ Better Protection Against Duplicate Report Runs
 
 A manual refresh still forces the backend to collect new information and replace the saved cache.
 
-🧠 Technical Challenges
+---
+
+## 🧠 Technical Challenges
+
 Power Control has required solving a variety of architectural and technical problems, including:
 
 Automating a browser-based reporting platform
@@ -362,8 +386,11 @@ Coordinating separate frontend and backend deployments
 
 This repository documents those design decisions and technical milestones as the project evolves.
 
-🗺️ Roadmap
-✅ Completed
+---
+
+## 🗺️ Roadmap
+
+### ✅ Completed
 
 Initial Playwright Automation
 Reporting-Platform Login
@@ -386,7 +413,9 @@ Persistent Report Caching
 Report Restoration After Page Reload
 
 
-🚧 In Progress
+---
+
+### 🚧 In Progress
 
 Expanding Available Report Modules
 Improving Report Load Validation
@@ -399,7 +428,9 @@ Sanitized Project Screenshots
 Public Architecture Documentation
 
 
-📋 Planned
+---
+
+### 📋 Planned
 
 Scheduled Report Collection
 Historical Report Storage
@@ -415,7 +446,9 @@ Additional Operational Dashboards
 Notification and Alert Systems
 
 
-🌎 Future Vision
+---
+
+### 🌎 Future Vision
 
 Daily Scheduled Reporting
 Multi-Store Dashboard
@@ -427,7 +460,12 @@ Integration With Additional Operational Tools
 Reusable Automation Framework for Other Browser-Based Systems
 
 
-📈 Development Timeline
+---
+
+## 📈 Development Timeline
+
+```text
+
 2000–2003
 │
 ├── Began learning programming
@@ -479,7 +517,12 @@ Future
 └── Expanded operational automation
 
 
-💼 Why This Repository Exists
+```
+
+---
+
+## 💼 Why This Repository Exists
+
 The operational source code for Power Control remains private because the application integrates with a proprietary employer reporting system.
 This public repository exists to document the project's development and provide insight into the engineering process behind it without exposing private implementation details.
 It serves as a public showcase of:
@@ -499,7 +542,10 @@ Future Roadmap
 
 Rather than focusing only on source code, this repository highlights the complete process of identifying a real operational problem and building a deployed software system to address it.
 
-🎯 Design Goals
+---
+
+## 🎯 Design Goals
+
 Every feature in Power Control is guided by the same core principles:
 
 Reduce repetitive report collection.
@@ -517,7 +563,9 @@ Maintain a clear deployment and testing workflow.
 
 Power Control is designed not as a collection of isolated scripts, but as a complete reporting pipeline.
 
-🔄 Development Workflow
+---
+
+## 🔄 Development Workflow
 Power Control uses separate private repositories for its operational frontend and backend.
 Changes follow a complete development and deployment cycle:
 Edit Locally
@@ -550,7 +598,9 @@ The frontend is deployed through Firebase Hosting.
 The backend is containerized with Docker and deployed through Azure Container Apps.
 This workflow has made Power Control an important project not only for browser automation, but also for learning version control, cloud infrastructure, CI/CD, debugging, and production-style deployment practices.
 
-⚠️ Notes
+---
+
+## ⚠️ Notes
 
 Power Control is a private operational proof-of-concept.
 This repository intentionally excludes production source code.
@@ -562,7 +612,10 @@ The public repository documents engineering concepts rather than distributing th
 Additional architecture documentation and development milestones will be added over time.
 
 
-🚀 Looking Ahead
+---
+
+## 🚀 Looking Ahead
+
 Power Control has reached an important milestone.
 The application can authenticate an authorized user, automate multiple reports, parse the returned information, present it through a deployed dashboard, cache the results, and restore the dashboard after the browser page is refreshed.
 What began as a small attempt to automate repetitive reporting has grown into a complete web application with:
@@ -579,7 +632,11 @@ Future development will focus on expanding the number of reports, improving vali
 The goal is not simply to automate a website.
 The goal is to build software that gives managers their time back.
 
-📫 Contact
-📧 Email: michael.e.freese.tech@gmail.com
+---
+
+## 📫 Contact
+
+📧 **Email:** <michael.e.freese.tech@gmail.com>
+
 Open to feedback, collaboration, and software development opportunities.
 
